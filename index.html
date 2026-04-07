@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Expert HVAC installation, repair, and maintenance services for residential and commercial.">
+<title>Precision HVAC Solutions | Heating & Cooling Services</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #1a1a1a;
+  background: #f5f5f5;
+  line-height: 1.6;
+}
+
+/* HEADER WITH STICKY CTA */
+header {
+  padding: 16px 24px;
+  background: linear-gradient(90deg, #003d73, #005a9c);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 32px;
+}
+
+.logo-text h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo-text p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffc107;
+}
+
+.header-cta {
+  background: #ff6b35;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.header-cta:hover {
+  background: #ff5722;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    gap: 16px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #002d52;
+    gap: 0;
+    padding: 20px 24px;
+    z-index: 100;
+  }
+  nav.active {
+    display: flex;
+  }
+  nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .header-cta {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* HERO WITH STATISTICS */
+.hero {
+  background: url('/assets/hvac-techs-demo.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 60px 24px;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  text-shadow: 1px 2px 2px #111;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+  text-shadow: 1px 2px 2px #111;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: 700;
+  display: block;
+}
+
+.stat-label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* CONTENT CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+h2 {
+  font-size: 32px;
+  margin: 0 0 30px 0;
+  color: #003d73;
+  text-align: center;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #ff6b35;
+  border-radius: 2px;
+}
+
+/* SERVICES WITH ICONS IN ROW */
+.services {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.service-box {
+  background: white;
+  padding: 30px 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  max-width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 4px solid #005a9c;
+}
+
+.service-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.service-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.service-box h3 {
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  color: #003d73;
+}
+
+.service-box p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* COMPARISON TABLE */
+.comparison-section {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  margin-bottom: 50px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.comparison-table th {
+  background: #003d73;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.comparison-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.comparison-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.comparison-table .check {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.comparison-table .cross {
+  color: #e74c3c;
+}
+
+@media (max-width: 768px) {
+  .comparison-section {
+    overflow-x: auto;
+    padding: 20px;
+  }
+  .comparison-table {
+    font-size: 12px;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 10px;
+  }
+}
+
+/* TESTIMONIALS SLIDER */
+.testimonials {
+  background: #f9f9f9;
+  padding: 40px 24px;
+  margin-bottom: 50px;
+  border-radius: 8px;
+}
+
+.testimonials h2 {
+  margin-bottom: 30px;
+}
+
+.testimonial-slide {
+  display: none;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  border-left: 5px solid #ff6b35;
+  min-height: 120px;
+}
+
+.testimonial-slide.active-slide {
+  display: block;
+}
+
+.testimonial-author {
+  font-weight: 600;
+  color: #003d73;
+  margin-bottom: 6px;
+}
+
+.testimonial-role {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: #555;
+  margin: 0;
+}
+
+.rating {
+  color: #ffc107;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.slide-indicator {
+  text-align: center;
+  margin-top: 20px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: linear-gradient(135deg, #003d73 0%, #005a9c 100%);
+  color: white;
+  padding: 50px 24px;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 50px;
+}
+
+.cta-section h2 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.cta-section h2::after {
+  background: #ff6b35;
+}
+
+.cta-section p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.cta-button {
+  background: #ff6b35;
+  color: white;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cta-button:hover {
+  background: #ff5722;
+}
+
+/* FOOTER */
+footer {
+  background: #002d52;
+  color: #ccc;
+  padding: 40px 24px;
+  margin-top: 60px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.footer-col h3 {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-col p,
+.footer-col a {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #bbb;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* BROKEN RESPONSIVE STYLES */
+body.audit-mode .services {
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+body.audit-mode .service-box {
+  flex: 0 0 260px;
+  min-width: 260px;
+}
+
+body.audit-mode .hero h1 {
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+body.audit-mode .comparison-table {
+  width: 200%;
+}
+
+body.audit-mode h2 {
+  font-size: 40px;
+}
+
+body.audit-mode .hero-stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+  body.audit-mode .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  body.audit-mode .stat-box {
+    padding: 10px;
+  }
+  body.audit-mode .stat-number {
+    font-size: 24px;
+  }
+}
+
+/* AUDIT ISSUES */
+.audit-issue {
+  outline: 3px solid #ff4444 !important;
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px rgba(255, 68, 68, 0.1), 0 0 0 2px rgba(255, 68, 68, 0.3) !important;
+  position: relative;
+}
+
+.audit-issue::before {
+  content: '⚠️';
+  position: absolute;
+  top: -20px;
+  right: 0;
+  background: #ff4444;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(255, 68, 68, 0.4);
+}
+
+.audit-issue {
+  animation: pulse-highlight 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-highlight {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px rgba(255, 68, 68, 0.1), 0 0 0 2px rgba(255, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(255, 68, 68, 0.2), 0 0 6px 4px rgba(255, 68, 68, 0.3);
+  }
+}
+
+/* AUDIT PANEL */
+.audit-panel {
+  position: fixed;
+  right: 12px;
+  bottom: 20px;
+  width: 300px;
+  background: #2a2a2a;
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  z-index: 999;
+  border: 1px solid rgba(255,255,255,0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-panel-toggle {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #3d3d3d, #2a2a2a);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.audit-panel-toggle-icon {
+  transition: transform 0.3s;
+}
+
+.audit-panel.expanded .audit-panel-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.audit-issues-list {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  max-height: calc(100vh - 150px);
+}
+
+.audit-panel.expanded .audit-issues-list {
+  display: flex;
+}
+
+.audit-issue-item {
+  background: rgba(255, 107, 53, 0.15);
+  border-left: 3px solid #ff6b35;
+  padding: 10px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.audit-issue-item strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #ffb3b3;
+}
+
+@media (max-width: 768px) {
+  .audit-panel {
+    width: calc(100% - 24px);
+    max-width: 300px;
+  }
+  .audit-issues-list {
+    max-height: 40vh;
+  }
+}
+
+.audit-panel:hover {
+  box-shadow: 0 10px 32px rgba(0,0,0,0.4);
+}
+</style>
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">❄️</div>
+      <div class="logo-text">
+        <h1>Precision HVAC</h1>
+        <p>Expert Climate Control</p>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <a href="#services">Services</a>
+      <a href="#comparison">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">FAQ</a>
+    </nav>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    <button class="header-cta">📞 Call Now</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Stay Comfortable Year-Round</h1>
+  <p>24/7 Emergency HVAC Service • Same-Day Appointments • Licensed & Insured</p>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <span class="stat-number">2,847</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">19+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">98%</span>
+      <span class="stat-label">Satisfaction Rate</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <h2>Our Core Services</h2>
+  <div class="services">
+    <div class="service-box">
+      <div class="service-icon">🔧</div>
+      <h3>HVAC Repair</h3>
+      <p>Emergency repairs available 24/7. Troubleshooting and fixes for all brands.</p>
+    </div>
+    <div class="service-box">
+      <div class="service-icon">✨</div>
+      <h3>Maintenance Plans</h3>
+      <p>Preventive care to keep systems running efficiently all year.</p>
+    </div>
+    <div class="service-box">
+      <div class="service-icon">📦</div>
+      <h3>Installation</h3>
+      <p>New system installation with professional setup and optimization.</p>
+    </div>
+  </div>
+
+  <h2 id="comparison">System Comparison</h2>
+  <div class="comparison-section">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Standard Unit</th>
+          <th>Premium Unit</th>
+          <th>High-Efficiency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cooling Capacity</td>
+          <td>12,000 BTU</td>
+          <td>18,000 BTU</td>
+          <td>24,000 BTU</td>
+        </tr>
+        <tr>
+          <td>Energy Rating</td>
+          <td>14 SEER</td>
+          <td>18 SEER</td>
+          <td>22 SEER</td>
+        </tr>
+        <tr>
+          <td>Noise Level</td>
+          <td>28 dB</td>
+          <td>22 dB</td>
+          <td>20 dB</td>
+        </tr>
+        <tr>
+          <td>Smart Control</td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Warranty</td>
+          <td>5 Years</td>
+          <td>10 Years</td>
+          <td>12 Years</td>
+        </tr>
+        <tr>
+          <td>Installation</td>
+          <td>$800</td>
+          <td>$1,200</td>
+          <td>$1,800</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="reviews">Customer Reviews</h2>
+  <div class="testimonials">
+    <div class="testimonial-slide active-slide">
+      <div class="rating">★★★★★</div>
+      <div class="testimonial-author">Robert Martinez</div>
+      <div class="testimonial-role">Homeowner - Residential AC Unit</div>
+      <p class="testimonial-text">"After my AC broke during the heatwave, Precision HVAC came out same-day and had it running within 2 hours. Professional, efficient, and fair pricing!"</p>
+    </div>
+    <div class="testimonial-slide">
+      <div class="rating">★★★★★</div>
+      <div class="testimonial-author">Angela Chen</div>
+      <div class="testimonial-role">Building Manager - Commercial Property</div>
+      <p class="testimonial-text">"We've been using them for maintenance contracts on all three buildings. Excellent response time and their technicians really know their stuff."</p>
+    </div>
+    <div class="testimonial-slide">
+      <div class="rating">★★★★★</div>
+      <div class="testimonial-author">David Thompson</div>
+      <div class="testimonial-role">Homeowner - Full System Install</div>
+      <p class="testimonial-text">"Had the entire HVAC system replaced. The team was respectful of my home, finished on schedule, and the new system operates beautifully. Highly recommended!"</p>
+    </div>
+    <div class="slide-indicator"><span class="slide-num">1</span> / 3</div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Schedule Your Appointment Today</h2>
+    <p>Get a free consultation and quote from our certified HVAC specialists</p>
+    <button class="cta-button">Get Free Estimate</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h3>About</h3>
+      <p>Precision HVAC has been serving the community since 2005 with reliable climate control solutions.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Services</h3>
+      <p><a href="#">AC Repair</a></p>
+      <p><a href="#">Heating Service</a></p>
+      <p><a href="#">Maintenance Plans</a></p>
+      <p><a href="#">System Install</a></p>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p>📞 (555) 867-5309</p>
+      <p>📧 support@precisionhvac.com</p>
+      <p>📍 456 Industrial Ave, Suite B</p>
+    </div>
+    <div class="footer-col">
+      <h3>Hours</h3>
+      <p>Mon-Fri: 7am - 9pm</p>
+      <p>Sat-Sun: 8am - 8pm</p>
+      <p>24/7 Emergency Service</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2024 Precision HVAC Solutions. All rights reserved. | Licensed & Insured
+  </div>
+</footer>
+
+<!-- AUDIT PANEL -->
+<div class="audit-panel" id="auditPanel">
+  <div class="audit-panel-toggle" onclick="toggleAuditPanel()">
+    <span>Responsive Issues Found</span>
+    <span class="audit-panel-toggle-icon">▼</span>
+  </div>
+  <div class="audit-issues-list">
+    <div class="audit-issue-item">
+      <strong>❌ Service Boxes Overflow</strong>
+      Horizontal scroll on mobile (flex-wrap: nowrap)
+    </div>
+    <div class="audit-issue-item">
+      <strong>❌ Table Not Mobile-Friendly</strong>
+      Comparison table scales to 200% width
+    </div>
+    <div class="audit-issue-item">
+      <strong>❌ Extra Large Hero Text</strong>
+      56px heading breaks on small screens
+    </div>
+    <div class="audit-issue-item">
+      <strong>❌ Fixed Stats Layout</strong>
+      3-column stats force overflow on mobile
+    </div>
+    <div class="audit-issue-item">
+      <strong>❌ Nav Bar Padding</strong>
+      Large gaps don't adapt to screen size
+    </div>
+    <div class="audit-issue-item">
+      <strong>❌ Footer Grid Issues</strong>
+      4-column layout causes cramping on tablet
+    </div>
+  </div>
+</div>
+
+<script>
+let auditMode = false;
+
+function toggleAuditPanel() {
+  const panel = document.getElementById('auditPanel');
+  panel.classList.toggle('expanded');
+}
+
+function toggleAudit() {
+  auditMode = !auditMode;
+  document.body.classList.toggle('audit-mode', auditMode);
+  
+  if (auditMode) {
+    highlightAuditIssues();
+  } else {
+    clearAuditHighlights();
+  }
+}
+
+function highlightAuditIssues() {
+  document.querySelector('.hero-stats').classList.add('audit-issue');
+  document.querySelector('.services').classList.add('audit-issue');
+  document.querySelectorAll('.service-box').forEach(box => {
+    box.classList.add('audit-issue');
+  });
+  document.querySelector('.comparison-table').classList.add('audit-issue');
+  document.querySelector('.footer-content').classList.add('audit-issue');
+  document.querySelector('.hero h1').classList.add('audit-issue');
+}
+
+function clearAuditHighlights() {
+  document.querySelectorAll('.audit-issue').forEach(el => {
+    el.classList.remove('audit-issue');
+  });
+}
+
+function toggleNav() {
+  const nav = document.getElementById('main-nav');
+  nav.classList.toggle('active');
+}
+
+// Rotate testimonials
+let slideIndex = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+const totalSlides = slides.length;
+
+function nextSlide() {
+  slides[slideIndex].classList.remove('active-slide');
+  slideIndex = (slideIndex + 1) % totalSlides;
+  slides[slideIndex].classList.add('active-slide');
+  document.querySelector('.slide-num').textContent = slideIndex + 1;
+}
+
+setInterval(nextSlide, 5000);
+
+// Add keyboard shortcut for audit mode (Ctrl+Shift+A)
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+    toggleAudit();
+  }
+});
+</script>
+
+</body>
+</html>
